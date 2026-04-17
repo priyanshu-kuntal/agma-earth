@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGMAEarth™ – Grow Green, Live Clean</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #E8600A;
+    --orange-light: #FF7A1A;
+    --green: #2E7D32;
+    --green-light: #4CAF50;
+    --cream: #FFF8F0;
+    --dark: #1A1A1A;
+    --gray: #6B7280;
+    --light-gray: #F3F4F6;
+    --border: #E5E7EB;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .logo-text {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+  .logo-text span.agma { color: var(--orange); }
+  .logo-text span.earth { color: var(--green); }
+  .logo-text sup { font-size: 0.5rem; color: var(--green); }
+
+  nav { display: flex; align-items: center; gap: 1.5rem; }
+  nav a {
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--dark);
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--orange); }
+
+  .btn-order-nav {
+    background: var(--orange);
+    color: white;
+    padding: 0.45rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-order-nav:hover { background: var(--orange-light); transform: scale(1.03); }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1a3a1a 0%, #2E5C1F 60%, #E8600A 100%);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.35;
+    transition: opacity 0.5s;
+    id: hero-bg;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(10,30,10,0.85) 0%, rgba(10,30,10,0.3) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    width: 100%;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    color: white;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    max-width: 560px;
+  }
+
+  .hero h1 em { color: #FFB347; font-style: normal; }
+
+  .hero p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.85);
+    max-width: 440px;
+    line-height: 1.7;
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: white;
+    padding: 0.75rem 1.8rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--orange-light); transform: scale(1.03); }
+
+  .btn-secondary {
+    background: transparent;
+    color: white;
+    padding: 0.75rem 1.8rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.6);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+  /* Image change button */
+  .hero-change-img {
+    position: absolute;
+    bottom: 1.2rem;
+    right: 1.5rem;
+    z-index: 10;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .hero-change-img:hover { background: rgba(255,255,255,0.28); }
+
+  #hero-file-input { display: none; }
+
+  /* ===== STATS STRIP ===== */
+  .stats-strip {
+    background: var(--green);
+    padding: 1rem 2rem;
+  }
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .stat-item {
+    text-align: center;
+    color: white;
+  }
+  .stat-item strong {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+  .stat-item span {
+    font-size: 0.78rem;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 5rem 2rem; }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.5rem;
+  }
+
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 1rem;
+    line-height: 1.25;
+  }
+
+  .section-desc {
+    font-size: 1rem;
+    color: var(--gray);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* ===== PRODUCT CARDS ===== */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: box-shadow 0.25s, transform 0.2s;
+    background: white;
+  }
+  .product-card:hover {
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    transform: translateY(-4px);
+  }
+
+  .product-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: var(--light-gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+  }
+
+  .product-body { padding: 1.2rem; }
+
+  .product-tag {
+    display: inline-block;
+    background: #EAF5EA;
+    color: var(--green);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+  }
+
+  .product-body h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .product-body p {
+    font-size: 0.87rem;
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding: 0.9rem 1.2rem;
+  }
+
+  .product-price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--orange);
+  }
+
+  .btn-add {
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-add:hover { background: var(--green-light); }
+
+  /* ===== HOW IT WORKS ===== */
+  .how-bg { background: var(--cream); }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+  }
+
+  .step-card {
+    text-align: center;
+    padding: 2rem 1rem;
+  }
+
+  .step-number {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+  }
+
+  .step-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .step-card p {
+    font-size: 0.87rem;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ===== ORDER SECTION ===== */
+  .order-section { background: white; }
+
+  .order-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .order-grid { grid-template-columns: 1fr; gap: 2rem; }
+    nav a { display: none; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .order-form {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+  }
+
+  .order-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+    color: var(--dark);
+  }
+
+  .form-group { margin-bottom: 1rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.3rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--dark);
+    background: white;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--orange);
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 0.9rem;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 0.5rem;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-submit:hover { background: var(--orange-light); transform: scale(1.02); }
+
+  .order-benefits h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+  }
+
+  .benefit-item {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    align-items: flex-start;
+  }
+
+  .benefit-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #EAF5EA;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .benefit-text h5 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+
+  .benefit-text p {
+    font-size: 0.85rem;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials-bg { background: var(--cream); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .testimonial-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+  }
+
+  .stars { color: #F59E0B; font-size: 0.9rem; margin-bottom: 0.8rem; }
+
+  .testimonial-card p {
+    font-size: 0.9rem;
+    color: var(--dark);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .author-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .author-info small { display: block; font-size: 0.78rem; color: var(--gray); }
+  .author-info strong { font-size: 0.88rem; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #0F1F0F;
+    color: rgba(255,255,255,0.8);
+    padding: 3rem 2rem 1.5rem;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  @media (max-width: 640px) {
+    .footer-top { grid-template-columns: 1fr; gap: 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; margin-top: 0.8rem; opacity: 0.7; }
+  .footer-brand .logo-text { font-size: 1.1rem; }
+  .footer-brand .logo-text span.agma { color: var(--orange); }
+  .footer-brand .logo-text span.earth { color: #6FCF97; }
+
+  footer h4 { font-size: 0.85rem; font-weight: 700; color: white; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 0.5rem; }
+  footer ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  footer ul li a:hover { color: var(--orange); }
+
+  .footer-bottom {
+    text-align: center;
+    font-size: 0.78rem;
+    opacity: 0.5;
+  }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    max-width: 480px;
+    width: 100%;
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: var(--gray);
+    line-height: 1;
+  }
+
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    margin-bottom: 0.3rem;
+  }
+
+  .modal-product-name {
+    font-size: 0.9rem;
+    color: var(--orange);
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+  }
+
+  /* SUCCESS */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 1rem;
+    background: #EAF5EA;
+    border-radius: 12px;
+    color: var(--green);
+    font-weight: 600;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo-wrap">
+    <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="18" cy="20" r="10" stroke="#E8600A" stroke-width="3.5" fill="none" stroke-dasharray="20 10" stroke-linecap="round"/>
+      <ellipse cx="18" cy="13" rx="6" ry="8" fill="#2E7D32" opacity="0.9"/>
+      <path d="M14 15 Q18 8 22 15" fill="#4CAF50"/>
+    </svg>
+    <div class="logo-text"><span class="agma">AGMA</span><span class="earth">Earth</span><sup>™</sup></div>
+  </a>
+
+  <nav>
+    <a href="#products">Products</a>
+    <a href="#how">How It Works</a>
+    <a href="#order">Order</a>
+    <a href="#contact">Contact</a>
+    <a href="#order" class="btn-order-nav">Place Order</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg" id="heroBg" style="background-image: url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1400&auto=format&fit=crop');"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌿 Grow Green · Live Clean</div>
+    <h1>Nourishing the Earth,<br>One Seed at a <em>Time</em></h1>
+    <p>AGMAEarth brings nature-first gardening solutions — organic growing kits, seed balls & eco-friendly products for every home and farm.</p>
+    <div class="hero-cta">
+      <a href="#order" class="btn-primary">Place an Order</a>
+      <a href="#products" class="btn-secondary">Explore Products</a>
+    </div>
+  </div>
+  <button class="hero-change-img" onclick="document.getElementById('heroFileInput').click()">
+    📷 Change Image
+  </button>
+  <input type="file" id="heroFileInput" accept="image/*" onchange="changeHeroImage(event)" style="display:none">
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-item"><strong>10,000+</strong><span>Happy Customers</span></div>
+    <div class="stat-item"><strong>50+</strong><span>Organic Products</span></div>
+    <div class="stat-item"><strong>15+</strong><span>Cities Served</span></div>
+    <div class="stat-item"><strong>100%</strong><span>Natural & Eco</span></div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-inner">
+    <div class="section-label">Our Products</div>
+    <h2 class="section-title">Nature's Best,<br>Delivered to You</h2>
+    <p class="section-desc">Explore our range of organic growing kits, seed balls, and eco-friendly gardening essentials.</p>
+
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-img" style="background:#EAF5EA; font-size:3.5rem;">🌱</div>
+        <div class="product-body">
+          <span class="product-tag">Bestseller</span>
+          <h3>Beej Ball Kit – 12 Pack</h3>
+          <p>Hand-crafted seed balls with 12 varieties of trees. Just throw and let nature do the rest!</p>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">₹499</div>
+          <button class="btn-add" onclick="openModal('Beej Ball Kit – 12 Pack', '₹499')">Order Now</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background:#FFF3E0; font-size:3.5rem;">🥬</div>
+        <div class="product-body">
+          <span class="product-tag">Indoor</span>
+          <h3>Home Veggie Growing Kit</h3>
+          <p>Grow fresh leafy vegetables right in your kitchen. Complete kit with soil, seeds & containers.</p>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">₹799</div>
+          <button class="btn-add" onclick="openModal('Home Veggie Growing Kit', '₹799')">Order Now</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background:#E8F5E9; font-size:3.5rem;">🌿</div>
+        <div class="product-body">
+          <span class="product-tag">Outdoor</span>
+          <h3>Outdoor Growing Box</h3>
+          <p>Everything you need for your terrace or garden — premium organic soil, seeds & planting guide.</p>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">₹1,199</div>
+          <button class="btn-add" onclick="openModal('Outdoor Growing Box', '₹1,199')">Order Now</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background:#F3E5F5; font-size:3.5rem;">🌸</div>
+        <div class="product-body">
+          <span class="product-tag">Special</span>
+          <h3>Flower & Herb Combo</h3>
+          <p>A curated mix of aromatic herbs and vibrant flowers for your home, balcony or office.</p>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">₹649</div>
+          <button class="btn-add" onclick="openModal('Flower & Herb Combo', '₹649')">Order Now</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="how-bg">
+  <div class="section-inner">
+    <div class="section-label">Simple Process</div>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-desc">Getting started with AGMAEarth is easy. Follow these simple steps.</p>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <h3>Choose a Kit</h3>
+        <p>Browse our range of products and pick one that suits your space and needs.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <h3>Place Your Order</h3>
+        <p>Fill in your details and we'll confirm your order within 24 hours.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <h3>We Deliver</h3>
+        <p>Your kit is packed fresh and delivered safely to your doorstep.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">4</div>
+        <h3>Grow & Enjoy</h3>
+        <p>Follow the guide, nurture your plants, and enjoy fresh organic produce!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order" class="order-section">
+  <div class="section-inner">
+    <div class="section-label">Order Now</div>
+    <h2 class="section-title">Ready to Go Green?</h2>
+    <p class="section-desc">Fill in the form below and our team will get in touch to confirm your order.</p>
+
+    <div class="order-grid">
+      <div class="order-form">
+        <h3>Place Your Order</h3>
+
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="fname" placeholder="Your name" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="fphone" placeholder="+91 XXXXX XXXXX" required>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="femail" placeholder="you@email.com">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Select Product *</label>
+          <select id="fproduct">
+            <option value="">-- Choose a product --</option>
+            <option>Beej Ball Kit – 12 Pack (₹499)</option>
+            <option>Home Veggie Growing Kit (₹799)</option>
+            <option>Outdoor Growing Box (₹1,199)</option>
+            <option>Flower & Herb Combo (₹649)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Quantity</label>
+          <input type="number" id="fqty" placeholder="1" min="1" value="1">
+        </div>
+
+        <div class="form-group">
+          <label>Delivery Address *</label>
+          <textarea id="faddress" rows="3" placeholder="Full delivery address..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Additional Notes</label>
+          <textarea id="fnotes" rows="2" placeholder="Any special instructions..."></textarea>
+        </div>
+
+        <button class="btn-submit" onclick="submitOrder()">🌿 Confirm Order</button>
+        <div class="success-msg" id="successMsg">✅ Order received! We'll call you within 24 hours to confirm.</div>
+      </div>
+
+      <div class="order-benefits">
+        <h4>Why Order from AGMAEarth?</h4>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">🌱</div>
+          <div class="benefit-text">
+            <h5>100% Organic</h5>
+            <p>All our products are certified organic, free from pesticides and chemicals.</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">🚚</div>
+          <div class="benefit-text">
+            <h5>Pan-India Delivery</h5>
+            <p>We deliver across India. Orders are dispatched within 2–3 business days.</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">📦</div>
+          <div class="benefit-text">
+            <h5>Eco Packaging</h5>
+            <p>Your order arrives in 100% recyclable, plastic-free packaging.</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">🤝</div>
+          <div class="benefit-text">
+            <h5>Expert Support</h5>
+            <p>Our plant experts are available to guide you every step of the growing journey.</p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">💯</div>
+          <div class="benefit-text">
+            <h5>Satisfaction Guarantee</h5>
+            <p>Not happy? We offer hassle-free returns and replacements.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-bg" id="testimonials">
+  <div class="section-inner">
+    <div class="section-label">Reviews</div>
+    <h2 class="section-title">What Our Customers Say</h2>
+    <p class="section-desc">Join thousands of happy customers who are growing green with AGMAEarth.</p>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"The Beej Ball kit is amazing! I threw them in my backyard and within weeks we saw sprouts everywhere. Absolutely love this initiative."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">PR</div>
+          <div class="author-info">
+            <strong>Priya Rajan</strong>
+            <small>Mumbai</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"We gifted the veggie kit to our parents. They loved it! Very easy to use, and the instructions are super clear. Great product!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AK</div>
+          <div class="author-info">
+            <strong>Arjun Khanna</strong>
+            <small>Delhi</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★☆</div>
+        <p>"Good quality and packaging. The plants are growing well. Customer service team was very responsive. Will order again!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SR</div>
+          <div class="author-info">
+            <strong>Sunita Reddy</strong>
+            <small>Hyderabad</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-text"><span class="agma">AGMA</span><span class="earth">Earth</span>™</div>
+        <p>AGMAEarth is on a mission to make India greener, one garden at a time. We believe in sustainable, organic growth for every home and community.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#order">Place Order</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@agmaearth.com">hello@agmaearth.com</a></li>
+          <li><a href="tel:+911234567890">+91 12345 67890</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 AGMAEarth™. All rights reserved. | #GrowGreen #GoOrganic #CleanIndiaGreenIndia</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3>Quick Order</h3>
+    <div class="modal-product-name" id="modalProductName"></div>
+
+    <div class="form-group">
+      <label>Your Name *</label>
+      <input type="text" id="mname" placeholder="Full name">
+    </div>
+    <div class="form-group">
+      <label>Phone Number *</label>
+      <input type="tel" id="mphone" placeholder="+91 XXXXX XXXXX">
+    </div>
+    <div class="form-group">
+      <label>Delivery Address *</label>
+      <textarea id="maddress" rows="3" placeholder="Your full address..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>Quantity</label>
+      <input type="number" id="mqty" value="1" min="1">
+    </div>
+
+    <button class="btn-submit" onclick="submitModalOrder()">🌿 Confirm Order</button>
+    <div class="success-msg" id="modalSuccess">✅ Order placed! We'll contact you shortly to confirm.</div>
+  </div>
+</div>
+
+<script>
+  // Hero image change
+  function changeHeroImage(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      document.getElementById('heroBg').style.backgroundImage = `url('${ev.target.result}')`;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Modal
+  let currentProduct = '';
+  function openModal(name, price) {
+    currentProduct = name + ' ' + price;
+    document.getElementById('modalProductName').textContent = name + ' – ' + price;
+    document.getElementById('orderModal').classList.add('active');
+    document.getElementById('modalSuccess').style.display = 'none';
+  }
+  function closeModal() {
+    document.getElementById('orderModal').classList.remove('active');
+  }
+  document.getElementById('orderModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  function submitModalOrder() {
+    const name = document.getElementById('mname').value.trim();
+    const phone = document.getElementById('mphone').value.trim();
+    const address = document.getElementById('maddress').value.trim();
+    if (!name || !phone || !address) {
+      alert('Please fill in your name, phone, and address.');
+      return;
+    }
+    document.getElementById('modalSuccess').style.display = 'block';
+    setTimeout(closeModal, 2500);
+  }
+
+  // Main form
+  function submitOrder() {
+    const name = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    const product = document.getElementById('fproduct').value;
+    const address = document.getElementById('faddress').value.trim();
+    if (!name || !phone || !product || !address) {
+      alert('Please fill in all required fields (marked with *).');
+      return;
+    }
+    document.getElementById('successMsg').style.display = 'block';
+    document.getElementById('successMsg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // Smooth scroll for nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
